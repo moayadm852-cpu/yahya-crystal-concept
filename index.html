@@ -139,7 +139,7 @@ dialog::backdrop{background:#0b0909d9}
   dl div{grid-template-columns:95px 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.hero::before,#visit::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.075 .0035' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .015 0 0 0 0 .015 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");opacity:.8;pointer-events:none}
+.hero::before,#visit::before,.wood::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.075 .0035' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .015 0 0 0 0 .015 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");opacity:.8;pointer-events:none}
 #visit{position:relative}#visit .in{position:relative}
 .logo{display:block}.logo text{font-family:Arimo,Arial,Helvetica,sans-serif;font-weight:700}
 .hero .logo{height:clamp(150px,24vh,210px);width:auto;margin-bottom:22px}
@@ -149,18 +149,71 @@ dialog::backdrop{background:#0b0909d9}
 footer .mark{color:#f6d289}
 #build .btn{background:#1e1813;color:#fbf5e9}#build .btn:hover{background:#3a2e20}#build :focus-visible{outline-color:#1e1813}
 @media(max-width:640px){.hero .logo{height:150px;margin:0 auto 20px}#visit .logo{height:240px;margin-inline:auto}.mark svg{height:21px}.mark{gap:7px;font-size:18px}.tool{white-space:nowrap;padding:0 9px;font-size:15px}.tools{gap:7px}}
+.hero::before,.wood::before{z-index:0}
+.wood{position:relative;background:radial-gradient(ellipse 50% 80% at 74% 50%,#5f4826,#33291f 50%,transparent),var(--deep)}
+[dir=rtl] .wood{background:radial-gradient(ellipse 50% 80% at 26% 50%,#5f4826,#33291f 50%,transparent),var(--deep)}
+.wood .in{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.wood p{font-size:19px;color:#e2d8ca;margin:20px 0 30px;max-width:48ch}
+.wood .logo{height:min(440px,58vh);width:100%}
+#parts{background:radial-gradient(ellipse 60% 70% at 32% 55%,#5a4426,#2a2320 55%,#151313)}[dir=rtl] #parts{background:radial-gradient(ellipse 60% 70% at 68% 55%,#5a4426,#2a2320 55%,#151313)}
+#tale{background:var(--crystal);color:#1e1813}#tale .sub,#tale .story li p{color:#43351c}#tale .story li{border-color:#8f7135}
+.ana{position:relative;height:640px;max-width:860px;margin:36px auto 0}
+#anaArt{position:absolute;inset-inline-start:0;top:0;height:640px;width:300px}#anaArt svg{width:100%;height:100%;display:block}[dir=rtl] #anaArt svg{transform:scaleX(-1)}
+.ana ol{list-style:none;margin:0;padding:0}
+.ana li{position:absolute;inset-inline-start:340px;inset-inline-end:0;top:var(--y);transform:translateY(-13px)}
+.ana li::before{content:"";position:absolute;top:13px;inset-inline-end:calc(100% + 12px);width:calc(328px - var(--x));border-top:2px solid var(--crystal)}
+.ana li p{color:var(--soft);font-size:16px}.ana li h3{color:#f6d289}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px)}
+.story ul{list-style:none;margin:0;padding:0}.story li{padding:18px 0;border-bottom:1px solid var(--line)}.story li:first-child{border-top:1px solid var(--line)}.story li p{color:var(--soft)}
+nav [aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--ember)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin:14px 0 0}
+@media(max-width:860px){
+  html{scroll-padding-top:130px}
+  header .in{height:auto;flex-wrap:wrap;padding-top:12px;row-gap:4px}
+  header nav{display:flex;order:3;width:100%;overflow-x:auto;gap:22px;margin:0;scrollbar-width:none}header nav a{flex:none}
+}
+@media(max-width:760px){
+  .wood .in,.story{grid-template-columns:minmax(0,1fr)}.wood .logo{height:290px}.wood [data-logo]{order:-1}
+  .ana{height:auto}#anaArt{position:relative;margin:0 auto 24px;height:460px;width:100%}
+  .ana li{position:static;transform:none;padding:14px 0;border-top:1px solid #8f7135}.ana li::before{display:none}
+}
+/* 3D scenes */
+.v3{position:relative;overflow:hidden}.hero .art.v3{overflow:visible}.v3>svg{visibility:hidden;position:absolute;inset:0}.v3>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.v3>canvas:active{cursor:grabbing}
+.hero .art.v3{position:absolute}
+#light{position:absolute;z-index:0;left:-450px;top:-450px;width:900px;height:900px;background:radial-gradient(circle,#f6d28926,#f6d2890d 40%,transparent 68%);pointer-events:none;opacity:0;transition:opacity .6s}
+.hero:hover #light{opacity:1}
+.hint{font-size:15px;color:#43351c;margin-top:12px}
+@keyframes lit{from{opacity:.07}40%{opacity:.5}55%{opacity:.2}to{opacity:1}}
+body.enter .hero .logo ellipse{animation:lit .7s both;animation-delay:calc(var(--i)*55ms + .15s)}
+body.enter .hero .logo text,body.enter .hero .logo path{animation:lit .9s 1s both}
+#parts.live{height:430vh;padding-block:0}
+#parts.live .in{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr);column-gap:6vw;padding:110px 0 30px}
+#parts.live .ana{display:contents}#parts.live h2,#parts.live .sub,#parts.live ol{grid-column:2}
+#parts.live #anaArt{position:relative;grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:0}
+#parts.live ol{align-self:center}
+#parts.live li{position:static;transform:none;padding:15px 0;border-top:1px solid #8f7135;opacity:.5;transition:opacity .35s}
+#parts.live li::before{display:none}#parts.live li.on{opacity:1}#parts.live li.on h3{font-size:27px}
+@media(max-width:760px){
+  .hero .art.v3{position:relative}
+  #parts.live .in{grid-template:auto minmax(0,1fr) 130px/minmax(0,1fr);padding-top:140px}
+  #parts.live h2,#parts.live #anaArt,#parts.live ol{grid-column:1;grid-row:auto}#parts.live .sub{display:none}
+  #parts.live #anaArt{margin:0}#parts.live li{display:none}#parts.live li.on{display:block}
+}
+@media(max-width:640px){header nav{gap:15px;font-size:15px;justify-content:space-between}}
+@media(min-width:641px) and (max-width:760px){.hero .art.v3{position:absolute}}
+@media(prefers-reduced-motion:reduce){body.enter .hero .logo *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="note" data-t="demo"></div>
 <header><div class="in">
   <a class="mark" href="#top"><span data-gem></span><span data-t="brand"></span></a>
-  <nav><a href="#shop" data-t="nShop"></a><a href="#build" data-t="nBuild"></a><a href="#order" data-t="nOrder"></a><a href="#visit" data-t="nVisit"></a></nav>
+  <nav><a href="#shop" data-t="nShop"></a><a href="#build" data-t="nBuild"></a><a href="#order" data-t="nOrder"></a><a href="#visit" data-t="nVisit"></a><a href="#about" data-t="nAbout"></a></nav>
   <div class="tools"><button class="tool" id="lang"></button><button class="tool" id="open"><span data-t="bag"></span><span id="count">0</span></button></div>
 </div></header>
 
 <main id="top">
-<section class="hero">
+<section class="hero"><div id="light" aria-hidden="true"></div>
   <div class="copy"><div data-logo></div><h1 data-t="h1"></h1><p data-t="lead"></p>
     <div class="row"><a class="btn" href="#shop" data-t="cta"></a><a class="btn ghost" href="#build" data-t="cta2"></a></div></div>
   <div class="art" id="heroArt" aria-hidden="true"></div><canvas id="smoke" aria-hidden="true"></canvas>
@@ -172,7 +225,7 @@ footer .mark{color:#f6d289}
 </div></section>
 
 <section class="band" id="build"><div class="in">
-  <div id="stage" aria-hidden="true"></div>
+  <div><div id="stage" aria-hidden="true"></div><p class="hint" id="hint" data-t="hint" hidden></p></div>
   <div><h2 data-t="buildT"></h2><p class="sub" data-t="buildP"></p><div id="opts"></div>
     <div class="total"><b id="bPrice"></b><button class="btn" id="bAdd" data-t="addBag"></button></div></div>
 </div></section>
@@ -186,7 +239,18 @@ footer .mark{color:#f6d289}
   <dl><div><dt data-t="addr"></dt><dd data-t="addrV"></dd></div><div><dt data-t="hours"></dt><dd data-t="tbc"></dd></div><div><dt>WhatsApp</dt><dd data-t="tbc"></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/yahya.crystal.hookah/" target="_blank" rel="noopener" data-t="fb"></a></dd></div></dl>
 </div></section>
 </main>
-<footer><div class="in"><span class="mark"><span data-gem></span><span data-t="brand"></span></span><div><p class="warn" data-t="warn"></p><p data-t="foot"></p></div></div></footer>
+
+<main id="about" hidden>
+<section class="band wood"><div class="in">
+  <div><h1 data-t="aT"></h1><p data-t="aP"></p><div class="row"><a class="btn" href="#shop" data-t="cta"></a><a class="btn ghost" href="#visit" data-t="aVisit"></a></div></div>
+  <div data-logo></div>
+</div></section>
+<section class="band"><div class="in"><h2 data-t="aFind"></h2><div class="grid" id="cats" style="margin-top:30px"></div></div></section>
+<section class="band" id="parts"><div class="in"><h2 data-t="aParts"></h2><p class="sub" data-t="aPartsP"></p>
+  <div class="ana"><div id="anaArt" aria-hidden="true"></div><ol id="anaList"></ol></div></div></section>
+<section class="band" id="tale"><div class="in story"><div><h2 data-t="aStory"></h2><p class="sub" data-t="aStoryP"></p></div><ul id="storyList"></ul></div></section>
+</main>
+<footer><div class="in"><div><span class="mark"><span data-gem></span><span data-t="brand"></span></span><nav><a href="#shop" data-t="nShop"></a><a href="#about" data-t="nAbout"></a><a href="#visit" data-t="nVisit"></a></nav></div><div><p class="warn" data-t="warn"></p><p data-t="foot"></p></div></div></footer>
 
 <dialog id="bag" aria-labelledby="bagT"><form id="form">
   <div class="top"><h2 id="bagT" data-t="bagT"></h2><button type="button" class="tool" id="close" data-t="close"></button></div>
@@ -240,7 +304,7 @@ const BASE=120;
 /* ---------- TEXT: [English, Arabic] ---------- */
 const T={
  demo:["Concept demo, not the shop's official website. Products and prices are samples.","نموذج تجريبي وليس الموقع الرسمي للمحل. المنتجات والأسعار أمثلة فقط."],
- brand:["Yahya Crystal","يحيى كريستال"],nShop:["Shop","المتجر"],nBuild:["Build your shisha","صمّم أركيلتك"],nOrder:["How to order","طريقة الطلب"],nVisit:["Visit","زورونا"],bag:["Bag","السلة"],
+ brand:["Yahya Crystal","يحيى كريستال"],nShop:["Shop","المتجر"],nBuild:["Build yours","صمّم أركيلتك"],nOrder:["Ordering","طريقة الطلب"],nVisit:["Visit","زورونا"],bag:["Bag","السلة"],
  h1:["Crystal shishas, and everything that goes with them","أراكيل كريستال وكل ما يلزمها"],
  lead:["Choose a shisha, add tobacco, charcoal and accessories, then send the whole order on WhatsApp.","اختر أركيلتك، أضف المعسّل والفحم والإكسسوارات، ثم أرسل الطلب كاملاً عبر واتساب."],
  cta:["Shop the collection","تصفّح المجموعة"],cta2:["Build your own","صمّم أركيلتك"],
@@ -257,6 +321,12 @@ const T={
  foot:["Concept design prepared for the owner's review. Photos and prices are still to be supplied.","تصميم تجريبي لعرضه على المالك. الصور والأسعار تُضاف لاحقاً."],
  bagT:["Your bag","سلتك"],close:["Close","إغلاق"],emptyBag:["Your bag is empty. Add something from the collection.","سلتك فارغة. أضف شيئاً من المجموعة."],name:["Your name","الاسم"],how:["Pickup or delivery","استلام أو توصيل"],pickup:["Pickup from the shop","استلام من المحل"],delivery:["Delivery","توصيل"],area:["Delivery address","عنوان التوصيل"],notes:["Notes (optional)","ملاحظات (اختياري)"],total:["Total","المجموع"],sumP:["Delivery is not included. You pay nothing on this website.","لا يشمل التوصيل. لا يوجد دفع على هذا الموقع."],send:["Send order on WhatsApp","أرسل الطلب عبر واتساب"],
  ageT:["Are you 18 or older?","هل عمرك ١٨ سنة أو أكثر؟"],ageP:["This website shows tobacco and nicotine products.","يعرض هذا الموقع منتجات التبغ والنيكوتين."],yes:["Yes, enter","نعم، ادخل"],no:["No","لا"],ageNo:["Sorry, this website is for adults only.","عذراً، هذا الموقع للبالغين فقط."],
+ hint:["Drag the shisha to turn it.","اسحب الأركيلة لتدويرها."],
+ nAbout:["About us","من نحن"],aT:["About Yahya Crystal","عن يحيى كريستال"],
+ aP:["A shisha shop in Lebanon with everything in one place: crystal shishas, tobacco, charcoal, accessories and vapes.","محل أراكيل في لبنان يجمع كل شيء في مكان واحد: أراكيل كريستال، معسّل، فحم، إكسسوارات وفيب."],
+ aVisit:["Visit the shop","زوروا المحل"],aFind:["What you will find","ماذا ستجد عندنا"],browse:["Browse","تصفّح"],
+ aParts:["Know your shisha","تعرّف على أركيلتك"],aPartsP:["Five parts, put together one at a time.","خمسة أجزاء تُركّب واحداً بعد الآخر."],
+ aStory:["The story behind the name","القصة وراء الاسم"],aStoryP:["This part belongs to the owner. These are the details to add before the site becomes official.","هذا القسم للمالك. هذه التفاصيل تُضاف قبل اعتماد الموقع رسمياً."],
  hello:["Hello, I would like to order:","مرحباً، أودّ أن أطلب:"],less:["Remove one","إنقاص واحد"],more:["Add one","زيادة واحد"]
 };
 const $=id=>document.getElementById(id);
@@ -271,7 +341,7 @@ const LEAF=[[96,59.5,32.5,11,-53],[134,82.5,32,10.4,-89],[152,118,32,10,78],[110
 const GEM='<path fill-rule="evenodd" d="M-61 144.5L-46.5 126.5L-24.8 115.3H24.8L46.5 126.5L61 144.5L0 222.5ZM-32.4 128.2L-24.4 132H24.4L32.4 128.2L24 124.6H-24ZM-18.4 142.4L-22 152.5H22L18.4 142.4ZM-49 141.2L-31.2 150.8L-28.5 140.9L-43 134.7ZM49 141.2L31.2 150.8L28.5 140.9L43 134.7ZM-44 155.5L-19 189.3L-31 162.7ZM44 155.5L19 189.3L31 162.7ZM-22.5 163.4L0 205.4L22.5 163.4Z"/>';
 const gold=i=>`<defs><linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="-150" y1="40" x2="150" y2="440"><stop stop-color="#e3b45a"/><stop offset=".3" stop-color="#f6d289"/><stop offset=".5" stop-color="#d8b571"/><stop offset=".68" stop-color="#f3d596"/><stop offset="1" stop-color="#cda154"/></linearGradient></defs>`;
 function logo(){
-  const i="l"+uid++,side=LEAF.map(([x,y,a,b,r])=>`<ellipse rx="${a}" ry="${b}" transform="translate(${-x} ${y}) rotate(${r})"/>`).join("")+
+  const i="l"+uid++,side=LEAF.map(([x,y,a,b,r])=>`<ellipse style="--i:${((340-y)/20).toFixed(1)}" rx="${a}" ry="${b}" transform="translate(${-x} ${y}) rotate(${r})"/>`).join("")+
   `<path d="M-104.2 169H-61.2V178H-104.2Z"/><path d="M-11 305L-6 309L-22 331L-29 326Z"/><path transform="translate(-109.7 306.7) scale(.3413)" d="M120 140C118 126 142 124 145 142C146 160 118 168 103 152C90 134 105 108 130 110C160 112 170 166 220 168C256 168 278 142 274 112C270 84 240 72 215 80C186 90 180 124 204 130C224 132 230 106 213 102" fill="none" stroke="#d8b571" stroke-width="15" stroke-linecap="round"/>`;
   return `<svg class="logo" viewBox="-190 22 380 424" direction="ltr" role="img" aria-label="Crystal Yahya, New Original">${gold(i)}<g fill="url(#${i})">${side}<g transform="scale(-1 1)">${side}</g>${GEM}<g text-anchor="middle"><text y="257" font-size="27" textLength="98">Crystal</text><text y="419" font-size="59" textLength="194" lengthAdjust="spacingAndGlyphs">YAHYA</text><text y="440" font-size="16.5" textLength="142" lengthAdjust="spacingAndGlyphs">NEW ORIGINAL</text></g></g></svg>`;
 }
@@ -350,12 +420,35 @@ $("tabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c
 $("q").oninput=shop;
 $("grid").onclick=e=>{const b=e.target.closest("[data-add]");if(b)change(b.dataset.add,1,true)};
 
+/* ---------- ABOUT PAGE ---------- */
+const FIND=[["shisha","s2","Cut-glass bases with steel, brass or black stems","قواعد كريستال مع أعمدة ستيل أو نحاسية أو سوداء"],["tobacco","t1","Shisha tobacco in several flavors. Contains nicotine","معسّل بنكهات متعددة. يحتوي على النيكوتين"],["coal","a1","Coals, bowls, hoses and burners","فحم وروس ونرابيش وسخّانات"],["vape","v2","Devices, pods and liquids. Contains nicotine","أجهزة وبودات وسوائل. يحتوي على النيكوتين"]];
+// y position, x where the line meets the part, name, what it does
+const PARTS=[[530,236,"Crystal base","قاعدة الكريستال","Holds the water. The cut glass is what catches the light.","تحمل الماء، والزجاج المحفور هو ما يعكس الضوء."],[282,168,"Stem","العمود","Carries the smoke down from the bowl into the water.","ينقل الدخان من الراس إلى الماء."],[160,222,"Tray","الصينية","Catches ash and gives hot coals a place to rest.","تلتقط الرماد ويوضع عليها الفحم الساخن."],[400,276,"Hose","النربيش","Draws the smoke from the base to the mouthpiece.","يسحب الدخان من القاعدة إلى المبسم."],[72,190,"Bowl and coals","الراس والفحم","Holds the tobacco, with the coals heating it from above.","يحمل المعسّل، والفحم يسخّنه من فوق."]];
+const STORY=[["How it started","كيف بدأ المحل","The year it opened and who opened it.","سنة الافتتاح ومن أسّسه."],["What makes it different","ما الذي يميّزه","What customers come back for, in the owner's words.","ما الذي يعيد الزبائن، بكلمات المالك."],["The people and the shop","الفريق والمحل","Photos of the team and the inside of the shop.","صور للفريق وللمحل من الداخل."]];
+function about(){
+  $("cats").innerHTML=FIND.map(f=>{const c=CATS.find(c=>c[0]===f[0]),p=P.find(p=>p[0]===f[1]);return `<article class="item"><div class="pic" aria-hidden="true">${draw(p[7],p[8])}</div><h3>${c[1+L]}</h3><p>${f[2+L]}</p><div class="buy"><button class="add" data-go="${f[0]}" aria-label="${t("browse")}: ${c[1+L]}">${t("browse")}</button></div></article>`}).join("");
+  $("anaList").innerHTML=PARTS.map(p=>`<li style="--y:${p[0]}px;--x:${p[1]}px"><h3>${p[2+L]}</h3><p>${p[4+L]}</p></li>`).join("");
+  $("storyList").innerHTML=STORY.map(p=>`<li><h3>${p[L]}</h3><p>${p[2+L]}</p></li>`).join("");
+}
+$("anaArt").innerHTML=pipe(["sapphire","brass","black","bell"],"0 0 300 640");
+$("cats").onclick=e=>{const b=e.target.closest("[data-go]");if(b){cat=b.dataset.go;$("q").value="";shop();location.hash="shop"}};
+function page(jump){
+  const a=location.hash==="#about";$("about").hidden=!a;$("top").hidden=a;
+  document.title=a?t("aT"):"Yahya Crystal concept";
+  document.querySelectorAll('nav [href="#about"]').forEach(e=>a?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current"));
+  if(jump===false)return;
+  const to=!a&&location.hash.length>1&&document.getElementById(location.hash.slice(1));
+  if(to&&to!==$("top"))to.scrollIntoView({behavior:"instant"});else scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",page);
+
 /* ---------- BUILDER ---------- */
 const KEYS=["shape","glass","metal","hose"],pick={shape:"bell",glass:"amber",metal:"brass",hose:"black"};
 const opt=(k,v)=>BUILD[k].find(o=>o[0]===v);
 const price=v=>BASE+KEYS.reduce((s,k,i)=>s+opt(k,v[i])[3],0);
 const picks=()=>KEYS.map(k=>pick[k]);
-function stage(){$("stage").innerHTML=pipe([pick.glass,pick.metal,pick.hose,pick.shape],"0 10 300 630");$("bPrice").textContent=usd(price(picks()))}
+let builder3=null;
+function stage(){if(builder3)builder3.set(picks());else $("stage").innerHTML=pipe([pick.glass,pick.metal,pick.hose,pick.shape],"0 0 300 640");$("bPrice").textContent=usd(price(picks()))}
 function builder(){
   $("opts").innerHTML=KEYS.map(k=>`<fieldset><legend>${LABEL[k][L]}</legend><div class="opts">${BUILD[k].map(o=>`<label><input type="radio" name="${k}" value="${o[0]}"${pick[k]===o[0]?" checked":""}>${o[4]?`<i style="background:${o[4]}"></i>`:""}${o[1+L]}</label>`).join("")}</div></fieldset>`).join("");stage();
 }
@@ -404,14 +497,14 @@ function lang(){
   $("q").placeholder=t("search");$("q").setAttribute("aria-label",t("search"));
   $("lang").textContent=L?"English":"العربية";$("lang").lang=L?"en":"ar";
   if(refused)$("ageP").textContent=t("ageNo");
-  shop();builder();bag();
+  shop();builder();bag();about();page(false);
 }
 $("lang").onclick=()=>{L=1-L;store.set("lang",L);lang()};
 $("heroArt").innerHTML=pipe(["amber","brass","black","bell"],"0 0 300 640");
-lang();
+lang();page();
 $("age").addEventListener("cancel",e=>e.preventDefault());
 $("age").addEventListener("keydown",e=>{if(e.key==="Escape")e.preventDefault()});
-$("yes").onclick=()=>{store.set("adult",true);$("age").close()};
+$("yes").onclick=()=>{store.set("adult",true);$("age").close();document.body.classList.add("enter")};
 $("no").onclick=()=>{refused=true;$("ageP").textContent=t("ageNo");$("ageBtns").hidden=true};
 if(store.get("adult",false)!==true)$("age").showModal();
 
@@ -439,6 +532,114 @@ const loop=ms=>{frame(ms);raf=run?requestAnimationFrame(loop):0};
 const go=v=>{run=v&&!still.matches;if(run&&!raf)raf=requestAnimationFrame(loop)};
 const ro=new ResizeObserver(size);ro.observe(cv);
 $("lang").addEventListener("click",()=>requestAnimationFrame(size));
+document.querySelector(".hero").addEventListener("pointermove",e=>{const b=e.currentTarget.getBoundingClientRect();$("light").style.transform=`translate(${e.clientX-b.left}px,${e.clientY-b.top}px)`});
+
+/* ---------- 3D SHISHA (falls back to the drawn one if 3D is unavailable) ---------- */
+const PROFILE={
+ bell:[[22,392],[24,418],[37,446],[58,474],[78,505],[90,540],[93,572],[86,598],[70,606]],
+ globe:[[20,392],[21,420],[52,434],[80,462],[96,500],[97,535],[84,568],[58,594],[40,606]],
+ tall:[[20,392],[23,416],[36,446],[43,480],[49,515],[55,550],[60,582],[58,600],[48,606]]
+};
+function start3d(THREE){
+  const {Vector2:V2,Vector3:V3,Color,Group,Mesh}=THREE,Y=y=>(320-y)/100,clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-(1-v)**3;
+  const smooth=(pts,n)=>new THREE.SplineCurve(pts.map(p=>new V2(p[0]/100,Y(p[1])))).getPoints(n).map(p=>new V2(Math.max(0,p.x),p.y));
+  // cut crystal: rings turned half a step each, so flat faces meet as diamonds
+  function crystal(shape){
+    const R=smooth(PROFILE[shape],9),N=14,v=[],at=(i,j)=>{const a=(j+(i%2)/2)/N*Math.PI*2;return[R[i].x*Math.cos(a),R[i].y,R[i].x*Math.sin(a)]};
+    const tone=[],tri=(a,b,c)=>{v.push(...a,...b,...c);const n=Math.abs(Math.sin(v.length*12.9898)*43758.5)%1,k=.45+n*n*1.9;for(let i=0;i<9;i++)tone.push(k)};
+    for(let i=0;i<R.length-1;i++)for(let j=0;j<N;j++){
+      if(i%2){tri(at(i,j),at(i,j+1),at(i+1,j+1));tri(at(i,j),at(i+1,j+1),at(i+1,j))}
+      else{tri(at(i,j),at(i,j+1),at(i+1,j));tri(at(i,j+1),at(i+1,j+1),at(i+1,j))}
+    }
+    const e=R.length-1;for(let j=0;j<N;j++)tri(at(e,j),at(e,j+1),[0,R[e].y,0]);
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.setAttribute("color",new THREE.Float32BufferAttribute(tone,3));g.computeVertexNormals();return g;
+  }
+  const tex=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+  function studio(renderer){
+    const s=new THREE.Scene(),add=(x,y,z,w,h,c,k)=>{const m=new Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+    s.add(new Mesh(new THREE.SphereGeometry(20),new THREE.MeshBasicMaterial({color:"#1b140e",side:1})));
+    add(-7,3,5,2.2,9,"#fff3dd",9);add(7,2,3,1.2,9,"#ffd79a",8);add(0,9,0,7,7,"#fff6e8",5);add(3,0,-8,3,8,"#ffc56b",4);add(-5,-3,-6,3,3,"#e8f2ff",4);add(1,-8,3,6,3,"#7a4a1c",1.5);
+    for(let i=0;i<26;i++){const a=i*2.4,y=Math.sin(i*5.1)*6;add(Math.cos(a)*9,y,Math.sin(a)*9,.45,.45,i%3?"#ffffff":"#ffc873",26)}
+    const p=new THREE.PMREMGenerator(renderer),e=p.fromScene(s,.008).texture;p.dispose();return e;
+  }
+  function model(picks){
+    const root=new Group(),part={};for(const n of["base","stem","tray","hose","bowl"])root.add(part[n]=new Group());
+    const std=o=>new THREE.MeshStandardMaterial(o),put=(g,geo,mat)=>{const m=new Mesh(geo,mat);part[g].add(m);return m};
+    const metal=std({metalness:1,roughness:.17}),rubber=new THREE.MeshPhysicalMaterial({roughness:.42,clearcoat:.5,clearcoatRoughness:.3});
+    const back=std({side:1,vertexColors:true,flatShading:true,metalness:.95,roughness:.04,envMapIntensity:2});
+    const front=new THREE.MeshPhysicalMaterial({vertexColors:true,flatShading:true,transparent:true,opacity:.55,roughness:.04,metalness:.6,clearcoat:1,envMapIntensity:2.2,depthWrite:false});
+    const g1=put("base",crystal("bell"),back),g2=put("base",g1.geometry,front);g2.renderOrder=2;
+    const lathe=(p,n,seg=56)=>new THREE.LatheGeometry(smooth(p,n).reverse(),seg);
+    put("stem",lathe([[8,128],[8,166],[14,178],[7,190],[11,202],[7,212],[15,232],[7,250],[12,262],[8,274],[17,296],[8,318],[14,328],[9,338],[23,356],[13,373],[29,383],[29,390],[23,402],[5,406],[5,570]],190),metal);
+    put("tray",lathe([[8,166],[40,166],[66,161],[71,155],[69,153],[60,157],[8,160]],50,72),metal);
+    const clay=new THREE.MeshPhysicalMaterial({color:"#8f3f25",roughness:.5,clearcoat:.8,clearcoatRoughness:.25,side:2});
+    put("bowl",lathe([[9,138],[13,131],[26,117],[35,102],[40,85],[38,81],[34,84]],50),clay);
+    const foil=put("bowl",new THREE.CylinderGeometry(.37,.37,.025,48),std({color:"#d9dcdd",metalness:1,roughness:.38}));foil.position.y=Y(82);
+    const ember=tex(128,128,c=>{
+      c.fillStyle="#160602";c.fillRect(0,0,128,128);const g=c.createRadialGradient(60,70,4,64,64,74);g.addColorStop(0,"#ff8a2e");g.addColorStop(.45,"#e0480c");g.addColorStop(.8,"#5a1503");g.addColorStop(1,"#150501");c.fillStyle=g;c.fillRect(0,0,128,128);
+      const n=i=>{const v=Math.sin(i*127.1)*43758.5;return v-Math.floor(v)};
+      for(let i=0;i<260;i++){c.globalAlpha=.1+n(i)*.3;c.fillStyle=n(i+.5)>.4?"#120502":"#ffb25a";c.beginPath();c.ellipse(n(i+900)*128,n(i+1800)*128,1+n(i+30)*7,1+n(i+60)*4,n(i+90)*3,0,7);c.fill()}});
+    const coal=std({color:"#1c120e",roughness:1,emissive:"#ffffff",emissiveMap:ember,emissiveIntensity:1.5});
+    [[-.15,.06,.4],[.16,.08,-.3],[.01,-.16,.9]].forEach(([x,z,a])=>{const m=put("bowl",new THREE.BoxGeometry(.2,.18,.2),coal);m.position.set(x,Y(71),z);m.rotation.y=a});
+    const top=put("bowl",new THREE.BoxGeometry(.19,.17,.19),coal);top.position.set(.01,Y(54),.02);top.rotation.set(.12,.7,.1);
+    const glow=new THREE.PointLight("#ff6a24",2.2,3);glow.position.set(0,Y(40),.25);part.bowl.add(glow);
+    const port=put("hose",new THREE.CylinderGeometry(.075,.095,.3,28),metal);port.rotation.z=-1.25;port.position.set(.3,Y(364),0);
+    const path=new THREE.CatmullRomCurve3([[40,360,0],[66,354,6],[100,372,18],[122,425,30],[116,490,44],[106,545,56],[114,590,66]].map(p=>new V3(p[0]/100,Y(p[1]),p[2]/100)));
+    put("hose",new THREE.TubeGeometry(path,90,.058,16),rubber);
+    const grip=put("hose",new THREE.CylinderGeometry(.05,.075,.42,28),metal);const q=path.getPoint(1),d=path.getTangent(1);grip.quaternion.setFromUnitVectors(new V3(0,1,0),d);grip.position.copy(q).addScaledVector(d,-.12);
+    const shade=new Mesh(new THREE.PlaneGeometry(3.6,3.6),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,map:tex(128,128,c=>{const g=c.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,"rgba(0,0,0,.75)");g.addColorStop(.5,"rgba(0,0,0,.3)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,128,128)})}));
+    shade.rotation.x=-Math.PI/2;shade.position.y=Y(608);root.add(shade);
+    let shape="bell";const goal={b:new Color,f:new Color,m:new Color,h:new Color};
+    function set([s,g,m,h]){
+      if(s!==shape){const o=g1.geometry;g1.geometry=g2.geometry=crystal(s);o.dispose();shape=s}
+      goal.b.set(g==="ice"?"#a9dfe4":GLASS[g][1]);goal.f.set(GLASS[g][1]).lerp(new Color(GLASS[g][0]),.3);goal.m.set({steel:"#dfe5e8",brass:"#e0ab52",black:"#2d3032"}[m]);goal.h.set(HOSE[h][0]);
+    }
+    set(picks);back.color.copy(goal.b);front.color.copy(goal.f);metal.color.copy(goal.m);rubber.color.copy(goal.h);
+    return{root,part,set,tick(ms){back.color.lerp(goal.b,.09);front.color.lerp(goal.f,.09);metal.color.lerp(goal.m,.09);rubber.color.lerp(goal.h,.09);const f=Math.sin(ms/310)*.16+Math.sin(ms/127)*.09;coal.emissiveIntensity=1.5+f;glow.intensity=2.2+f*3}};
+  }
+  // one live 3D view inside an element; build() is the scroll progress, 0 to 1
+  function view(host,picks,build){
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"}),cv=renderer.domElement;
+    renderer.setPixelRatio(Math.min(innerWidth<700?1.6:2,devicePixelRatio||1));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+    const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(16,1,1,80),m=model(picks);scene.environment=studio(renderer);scene.add(m.root);
+    const key=new THREE.DirectionalLight("#fff0d6",1.6);key.position.set(-4,5,6);scene.add(key);
+    host.append(cv);host.classList.add("v3");
+    let w=0,h=0,vel=0,rot=.35,tilt=.1,drag=null,on=false,id=0;
+    const fit=()=>{w=host.clientWidth;h=host.clientHeight;if(w&&h){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw(performance.now())}};
+    cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+    cv.onpointermove=e=>{if(!drag)return;vel=(e.clientX-drag[0])*.009;rot+=vel;tilt=Math.max(-.05,Math.min(.5,tilt+(e.clientY-drag[1])*.003));drag=[e.clientX,e.clientY];if(still.matches)draw(0)};
+    cv.onpointerup=cv.onpointercancel=()=>drag=null;
+    function draw(ms){
+      if(!w||!h)return;
+      m.tick(still.matches?0:ms);
+      if(!drag&&!still.matches){vel*=.94;rot+=vel+.0035}
+      let tall=640/100,mid=0;
+      if(build){
+        const p=build(),o=["base","stem","tray","hose","bowl"];
+        o.forEach((n,i)=>{const k=i?ease(clamp(p*5-i+.35)):1,g=m.part[n];g.visible=k>.01;g.position.set(n==="hose"?(1-k)*2.2:0,n==="hose"?0:(1-k)*3.4,0);g.rotation.y=n==="stem"?(1-k)*5:0});
+        const z=ease(clamp(p*2.4));tall=3.6+z*3.1;mid=-1.75*(1-z);
+      }
+      const k=Math.min(w/300,h/(tall*100)),vis=h/k/100,d=vis/2/Math.tan(cam.fov*Math.PI/360);
+      m.root.rotation.y=rot;cam.position.set(0,mid+Math.sin(tilt)*d,Math.cos(tilt)*d);cam.lookAt(0,mid,0);renderer.render(scene,cam);
+    }
+    const tick=ms=>{draw(ms);id=on&&!still.matches?requestAnimationFrame(tick):0};
+    const seen=new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;if(on&&!id)id=requestAnimationFrame(tick)});seen.observe(host);
+    const sized=new ResizeObserver(fit);sized.observe(host);fit();
+    return{set(v){m.set(v);vel+=.07;if(still.matches){for(let i=0;i<60;i++)m.tick(0);draw(0)}}};
+  }
+  // build each scene only when it is about to be seen
+  const when=(el,f)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();try{f()}catch(x){sec.classList.remove("live");console.warn("3D unavailable",x)}}},{rootMargin:"300px"});o.observe(el)};
+  when($("heroArt"),()=>view($("heroArt"),["bell","amber","brass","black"]));
+  when($("stage"),()=>{builder3=view($("stage"),picks());$("hint").hidden=false});
+  const sec=$("parts"),live=!still.matches;if(live)sec.classList.add("live");let last=-1;
+  {
+    const progress=()=>{if(!live)return 1;const b=sec.getBoundingClientRect(),p=clamp(-b.top/(b.height-innerHeight)),i=Math.min(4,Math.floor(p*5));if(i!==last){last=i;mark(i)}return p};
+    const mark=i=>[...$("anaList").children].forEach((e,j)=>e.classList.toggle("on",i===j));
+    if(live){mark(0);$("lang").addEventListener("click",()=>mark(Math.max(0,last)))}
+    when($("anaArt"),()=>view($("anaArt"),["bell","sapphire","brass","black"],progress));
+  }
+}
+import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js").then(start3d).catch(e=>console.warn("3D unavailable",e));
 const io=new IntersectionObserver(e=>go(e[0].isIntersecting));io.observe(cv);
 }
 </script>
