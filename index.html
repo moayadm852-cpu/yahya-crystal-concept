@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Yahya Crystal concept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Concept website for a shisha shop: crystal shishas, tobacco, charcoal, accessories and vapes. Adults only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 98 140 140'%3E%3Cpath fill='%231e1b1b' d='M-70 98H70V238H-70Z'/%3E%3Cpath fill='%23e3bd72' d='M-61 144L-46 126L-25 115H25L46 126L61 144L0 222Z'/%3E%3Cpath fill='%231e1b1b' d='M-36 147H36L0 198Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- BRAND COLORS: sampled from the Yahya Crystal sign ---------- */
+:root{
+  color-scheme:dark;
+  --bg:#1e1b1b;        /* page */
+  --deep:#151313;      /* darkest areas */
+  --field:#2b2726;     /* panels */
+  --line:#4d4643;      /* thin lines */
+  --ink:#fbf5e9;       /* main text */
+  --soft:#c9bfb3;      /* secondary text */
+  --crystal:#d8b571;   /* logo gold */
+  --ember:#e0b45c;     /* buttons */
+  --on-ember:#211a0e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mark{font-family:"El Messiri","IBM Plex Sans Arabic",serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,54px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:20px}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--crystal);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1px solid transparent;border-radius:3px;background:var(--ember);color:var(--on-ember);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#f6d289}
+.ghost{background:transparent;color:var(--ink);border-color:#8a7448}
+.ghost:hover{background:#ffffff14}
+.note{background:var(--crystal);color:#1e1813;text-align:center;font-size:14px;padding:7px 16px}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:26px;height:70px;padding-inline:max(5vw,18px);max-width:none}
+.mark{font-size:25px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:24px;margin-inline-start:auto}
+nav a{text-decoration:none;color:var(--soft);padding:10px 0}nav a:hover{color:var(--ink)}
+.tool{min-height:44px;min-width:44px;padding:0 14px;background:none;border:1px solid var(--line);border-radius:3px}
+.tool:hover{border-color:var(--crystal)}
+.tools{display:flex;gap:10px}
+#count{display:inline-block;min-width:22px;margin-inline-start:6px;border-radius:11px;background:var(--ember);color:var(--on-ember);font-size:13px;font-weight:600;line-height:22px;text-align:center}
+
+.hero{position:relative;overflow:hidden;min-height:min(820px,calc(100svh - 106px));display:flex;align-items:center;background:
+  radial-gradient(ellipse 44% 62% at 72% 52%,#5f4826 0,#33291f 45%,transparent 100%),linear-gradient(#151313,#1e1b1b 70%,#100e0e)}
+[dir=rtl] .hero{background:radial-gradient(ellipse 44% 62% at 28% 52%,#5f4826 0,#33291f 45%,transparent 100%),linear-gradient(#151313,#1e1b1b 70%,#100e0e)}
+.hero .copy{position:relative;z-index:3;width:min(560px,48%);margin-inline-start:max(5vw,calc((100vw - 1240px)/2));padding-block:60px}
+.hero p{color:#e2d8ca;font-size:19px;margin:22px 0 32px;max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .art{position:absolute;z-index:1;inset-inline-end:5%;top:15%;height:84%;width:46%}
+.hero .art svg{width:100%;height:100%}
+#smoke{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.head p,.sub{color:var(--soft);margin-top:10px;max-width:60ch}
+#q{height:48px;width:min(300px,100%);padding:0 16px;background:var(--deep);border:1px solid var(--line);border-radius:3px;font-size:16px}
+#q::placeholder{color:#a89d90}
+.tabs{display:flex;gap:4px 26px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:30px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 0;color:var(--soft);min-height:48px}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ember);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+.item{display:flex;flex-direction:column}
+.pic{height:310px;border-radius:3px;background:radial-gradient(circle at 50% 42%,#4b3d30,#272220 72%);overflow:hidden;margin-bottom:16px}
+.pic svg{width:100%;height:100%;display:block;transition:transform .5s}
+.item:hover .pic svg{transform:scale(1.045)}
+.item p{color:var(--soft);font-size:15px;line-height:1.5;margin:5px 0 14px}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:10px}
+.price{font-size:20px;font-weight:600}
+.add{min-height:44px;padding:0 18px;background:none;border:1px solid #8a7448;border-radius:3px;font-weight:500}
+.add:hover{background:var(--ember);border-color:var(--ember);color:var(--on-ember)}
+.empty{grid-column:1/-1;padding:50px 0;color:var(--soft)}
+
+#build{background:var(--crystal);color:#1e1813}
+#build .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+#stage{height:640px;background:radial-gradient(circle at 50% 45%,#54432e,#1b1817 75%);border-radius:3px}
+#stage svg{width:100%;height:100%;display:block}
+#build .sub{color:#43351c}
+fieldset{border:0;padding:0;margin:26px 0 0}legend{padding:0;font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 15px 0 11px;border:1px solid #8f7135;border-radius:3px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts i{width:22px;height:22px;border-radius:50%;border:1px solid #1e181355}
+.opts label:has(:checked) i{border-color:#fff}
+.opts label:has(:checked){background:#1e1813;color:#fff;border-color:#1e1813}
+.opts label:has(:focus-visible){outline:2px solid #1e1813;outline-offset:3px}
+.total{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}.total b{font-size:34px;font-weight:600}
+
+.steps{list-style:none;margin:38px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.steps li{border-top:1px solid #8a7448;padding-top:20px}.steps p{color:var(--soft);margin-top:8px}
+#visit{background:var(--field)}
+#visit .in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px)}
+dl{margin:0}dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid #544b46}dt{color:var(--soft)}dd{margin:0}
+footer{background:var(--deep);padding:44px max(5vw,18px);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:18px 60px;justify-content:space-between}
+footer .mark{color:var(--ink)}footer p{max-width:62ch}.warn{color:var(--ink);font-weight:500;margin-bottom:8px}
+
+dialog{color:var(--ink);border:0;padding:0}
+dialog::backdrop{background:#0b0909d9}
+#bag{margin:0;margin-inline-start:auto;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;background:var(--field)}
+#bag form{display:flex;flex-direction:column;height:100%;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.scroll{overflow-y:auto;flex:1;margin-inline:-6px;padding-inline:6px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-bottom:1px solid #544b46}
+.line small{color:var(--soft);font-size:14px;display:block}
+.qty{display:flex;align-items:center}.qty button{width:44px;height:44px;background:none;border:1px solid #6b5f55;border-radius:3px;font-size:20px}.qty span{width:38px;text-align:center}
+.f{display:block;margin-top:15px;font-size:15px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:5px;min-height:46px;padding:9px 13px;font-size:16px;background:var(--deep);border:1px solid #6b5f55;border-radius:3px}
+.sum{border-top:1px solid #6b5f55;padding-top:15px;margin-top:10px}.sum>div{display:flex;justify-content:space-between;font-size:21px;font-weight:600}.sum p{font-size:14px;color:var(--soft);margin:4px 0 13px}.sum .btn{width:100%}
+#age{width:min(480px,calc(100% - 32px));background:var(--field);padding:38px 32px;border-radius:4px;text-align:center}
+#age::backdrop{background:#100e0ef7}
+#age p{color:var(--soft);margin:14px 0 26px}#age .row{justify-content:center}
+#toast{position:fixed;z-index:30;bottom:24px;inset-inline-start:24px;background:var(--ink);color:#1e1813;padding:13px 20px;border-radius:3px;font-weight:500;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#toast.on{opacity:1;visibility:visible}
+[hidden]{display:none!important}
+
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+  nav{display:none}.tools{margin-inline-start:auto}
+  #build .in,#visit .in{grid-template-columns:minmax(0,1fr)}#stage{height:520px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .hero,[dir=rtl] .hero{display:block;background:radial-gradient(ellipse 80% 40% at 50% 72%,#5f4826,#33291f 50%,transparent),#151313}
+  .hero .copy{width:auto;margin:0;padding:38px 18px 0}.hero p{font-size:17px;margin:16px 0 24px}
+  .hero .art{position:relative;inset:auto;width:100%;height:500px;margin-top:10px}
+  .grid{gap:28px 12px}.pic{height:220px}.item p{font-size:14px}.buy{flex-direction:column;align-items:stretch}
+  .steps{grid-template-columns:minmax(0,1fr);gap:24px}.mark{font-size:21px}header .in{gap:12px}.tool{padding:0 11px}
+  dl div{grid-template-columns:95px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero::before,#visit::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.075 .0035' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .015 0 0 0 0 .015 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23w)'/%3E%3C/svg%3E");opacity:.8;pointer-events:none}
+#visit{position:relative}#visit .in{position:relative}
+.logo{display:block}.logo text{font-family:Arimo,Arial,Helvetica,sans-serif;font-weight:700}
+.hero .logo{height:clamp(150px,24vh,210px);width:auto;margin-bottom:22px}
+#age .logo{height:190px;width:auto;margin:0 auto 20px}
+#visit .logo{height:300px;width:auto;margin-top:34px}
+.mark{display:inline-flex;align-items:center;gap:11px;color:#f6d289}.mark svg{height:30px;width:auto;flex:none}
+footer .mark{color:#f6d289}
+#build .btn{background:#1e1813;color:#fbf5e9}#build .btn:hover{background:#3a2e20}#build :focus-visible{outline-color:#1e1813}
+@media(max-width:640px){.hero .logo{height:150px;margin:0 auto 20px}#visit .logo{height:240px;margin-inline:auto}.mark svg{height:21px}.mark{gap:7px;font-size:18px}.tool{white-space:nowrap;padding:0 9px;font-size:15px}.tools{gap:7px}}
+</style>
+</head>
+<body>
+<div class="note" data-t="demo"></div>
+<header><div class="in">
+  <a class="mark" href="#top"><span data-gem></span><span data-t="brand"></span></a>
+  <nav><a href="#shop" data-t="nShop"></a><a href="#build" data-t="nBuild"></a><a href="#order" data-t="nOrder"></a><a href="#visit" data-t="nVisit"></a></nav>
+  <div class="tools"><button class="tool" id="lang"></button><button class="tool" id="open"><span data-t="bag"></span><span id="count">0</span></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy"><div data-logo></div><h1 data-t="h1"></h1><p data-t="lead"></p>
+    <div class="row"><a class="btn" href="#shop" data-t="cta"></a><a class="btn ghost" href="#build" data-t="cta2"></a></div></div>
+  <div class="art" id="heroArt" aria-hidden="true"></div><canvas id="smoke" aria-hidden="true"></canvas>
+</section>
+
+<section class="band" id="shop"><div class="in">
+  <div class="head"><div><h2 data-t="shopT"></h2><p data-t="shopP"></p></div><input id="q" type="search" data-p="search"></div>
+  <div class="tabs" id="tabs"></div><div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+  <div id="stage" aria-hidden="true"></div>
+  <div><h2 data-t="buildT"></h2><p class="sub" data-t="buildP"></p><div id="opts"></div>
+    <div class="total"><b id="bPrice"></b><button class="btn" id="bAdd" data-t="addBag"></button></div></div>
+</div></section>
+
+<section class="band" id="order"><div class="in"><h2 data-t="orderT"></h2>
+  <ol class="steps"><li><h3 data-t="s1"></h3><p data-t="s1p"></p></li><li><h3 data-t="s2"></h3><p data-t="s2p"></p></li><li><h3 data-t="s3"></h3><p data-t="s3p"></p></li></ol>
+</div></section>
+
+<section class="band" id="visit"><div class="in">
+  <div><h2 data-t="visitT"></h2><p class="sub" data-t="visitP"></p><div data-logo></div></div>
+  <dl><div><dt data-t="addr"></dt><dd data-t="addrV"></dd></div><div><dt data-t="hours"></dt><dd data-t="tbc"></dd></div><div><dt>WhatsApp</dt><dd data-t="tbc"></dd></div><div><dt>Facebook</dt><dd><a href="https://www.facebook.com/yahya.crystal.hookah/" target="_blank" rel="noopener" data-t="fb"></a></dd></div></dl>
+</div></section>
+</main>
+<footer><div class="in"><span class="mark"><span data-gem></span><span data-t="brand"></span></span><div><p class="warn" data-t="warn"></p><p data-t="foot"></p></div></div></footer>
+
+<dialog id="bag" aria-labelledby="bagT"><form id="form">
+  <div class="top"><h2 id="bagT" data-t="bagT"></h2><button type="button" class="tool" id="close" data-t="close"></button></div>
+  <div class="scroll"><div id="lines"></div><div id="fields">
+    <label class="f"><span data-t="name"></span><input id="cName" required maxlength="60" autocomplete="name"></label>
+    <label class="f"><span data-t="how"></span><select id="cHow"><option value="pickup" data-t="pickup"></option><option value="delivery" data-t="delivery"></option></select></label>
+    <label class="f" id="areaBox" hidden><span data-t="area"></span><input id="cArea" maxlength="160" autocomplete="street-address"></label>
+    <label class="f"><span data-t="notes"></span><textarea id="cNotes" rows="2" maxlength="300"></textarea></label></div></div>
+  <div class="sum" id="sum"><div><span data-t="total"></span><span id="total"></span></div><p data-t="sumP"></p><button class="btn" data-t="send"></button></div>
+</form></dialog>
+
+<dialog id="age" aria-labelledby="ageT"><div data-logo></div><h2 id="ageT" data-t="ageT"></h2><p id="ageP" data-t="ageP"></p>
+  <div class="row" id="ageBtns"><button class="btn" id="yes" data-t="yes"></button><button class="btn ghost" id="no" data-t="no"></button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- SHOP SETTINGS ----------
+   WHATSAPP: digits only with country code, e.g. "96170000000".
+   While empty, WhatsApp opens and asks who to send the order to. */
+const WHATSAPP = "";
+
+/* ---------- PRODUCTS (sample names and prices) ---------- */
+// id, category, English name, Arabic name, English note, Arabic note, USD price, art, art options
+const P = [
+ ["s1","shisha","Crystal Bell","كريستال بِل","Cut-glass bell base, steel stem","قاعدة زجاج محفور وعمود ستيل",120,"pipe",["ice","steel","black","bell"]],
+ ["s2","shisha","Crystal Globe","كريستال غلوب","Round smoked base, brass stem","قاعدة دائرية مدخّنة وعمود نحاسي",145,"pipe",["smoke","brass","black","globe"]],
+ ["s3","shisha","Tall Emerald","زمرّد طويل","Slim green base, brass stem","قاعدة خضراء نحيفة وعمود نحاسي",160,"pipe",["emerald","brass","green","tall"]],
+ ["s4","shisha","Ruby Bell","روبي بِل","Deep red base, steel stem","قاعدة حمراء داكنة وعمود ستيل",135,"pipe",["ruby","steel","red","bell"]],
+ ["t1","tobacco","Double apple, 250 g","تفاحتين، ٢٥٠ غ","Shisha tobacco, contains nicotine","معسّل، يحتوي على النيكوتين",9,"tin","#9c2f2f"],
+ ["t2","tobacco","Mint, 250 g","نعنع، ٢٥٠ غ","Shisha tobacco, contains nicotine","معسّل، يحتوي على النيكوتين",9,"tin","#2f7f69"],
+ ["t3","tobacco","Grape and mint, 250 g","عنب ونعنع، ٢٥٠ غ","Shisha tobacco, contains nicotine","معسّل، يحتوي على النيكوتين",9,"tin","#4b3a78"],
+ ["a1","coal","Coconut charcoal, 1 kg","فحم جوز الهند، ١ كغ","Natural cubes, 25 mm","مكعبات طبيعية، ٢٥ ملم",7,"coal"],
+ ["a2","coal","Washable hose","نربيش قابل للغسل","Silicone hose with metal handle","نربيش سيليكون مع مقبض معدني",18,"hose"],
+ ["a3","coal","Clay bowl","راس فخّار","Glazed clay, standard fit","فخّار مزجّج، قياس عادي",12,"bowl"],
+ ["a4","coal","Charcoal burner","سخّان فحم","Electric coil with metal guard","كهربائي مع حماية معدنية",22,"burner"],
+ ["v1","vape","Disposable vape","فيب للاستعمال الواحد","Contains nicotine","يحتوي على النيكوتين",10,"vape","#2f8d96"],
+ ["v2","vape","Refillable pod kit","جهاز بود قابل للتعبئة","Device with two empty pods","جهاز مع بودين فارغين",28,"pod"],
+ ["v3","vape","Pod liquid, 30 ml","سائل بود، ٣٠ مل","Contains nicotine","يحتوي على النيكوتين",13,"juice"]
+];
+const CATS=[["all","Everything","الكل"],["shisha","Shishas","أراكيل"],["tobacco","Tobacco","معسّل"],["coal","Charcoal and accessories","فحم وإكسسوارات"],["vape","Vapes","فيب"]];
+const BUILD={
+ shape:[["bell","Bell","جرس",0],["globe","Globe","كروي",15],["tall","Tall","طويل",20]],
+ glass:[["ice","Ice","شفّاف",0,"#a9ecef"],["amber","Amber","عنبري",15,"#d99a2b"],["smoke","Smoke","مدخّن",10,"#7c8a92"],["emerald","Emerald","زمرّدي",15,"#1fa574"],["ruby","Ruby","ياقوتي",15,"#c22f45"],["sapphire","Sapphire","أزرق",15,"#2c6fd1"]],
+ metal:[["steel","Steel","ستيل",0,"#c3d0d3"],["brass","Brass","نحاسي",15,"#d0a358"],["black","Black","أسود",10,"#2a3335"]],
+ hose:[["black","Black","أسود",0,"#1b2224"],["red","Red","أحمر",0,"#8c2433"],["green","Green","أخضر",0,"#1c6b50"],["cream","Cream","كريمي",0,"#e3d9c4"]]
+};
+const LABEL={shape:["Base shape","شكل القاعدة"],glass:["Crystal color","لون الكريستال"],metal:["Stem finish","لون العمود"],hose:["Hose","النربيش"]};
+const BASE=120;
+
+/* ---------- TEXT: [English, Arabic] ---------- */
+const T={
+ demo:["Concept demo, not the shop's official website. Products and prices are samples.","نموذج تجريبي وليس الموقع الرسمي للمحل. المنتجات والأسعار أمثلة فقط."],
+ brand:["Yahya Crystal","يحيى كريستال"],nShop:["Shop","المتجر"],nBuild:["Build your shisha","صمّم أركيلتك"],nOrder:["How to order","طريقة الطلب"],nVisit:["Visit","زورونا"],bag:["Bag","السلة"],
+ h1:["Crystal shishas, and everything that goes with them","أراكيل كريستال وكل ما يلزمها"],
+ lead:["Choose a shisha, add tobacco, charcoal and accessories, then send the whole order on WhatsApp.","اختر أركيلتك، أضف المعسّل والفحم والإكسسوارات، ثم أرسل الطلب كاملاً عبر واتساب."],
+ cta:["Shop the collection","تصفّح المجموعة"],cta2:["Build your own","صمّم أركيلتك"],
+ shopT:["The collection","المجموعة"],shopP:["Prices are in US dollars.","الأسعار بالدولار الأميركي."],search:["Search products","ابحث عن منتج"],none:["Nothing matches that search. Try another word or category.","لا توجد نتائج. جرّب كلمة أو فئة أخرى."],
+ add:["Add","أضف"],added:["Added to your bag","أُضيف إلى السلة"],
+ buildT:["Build your own shisha","صمّم أركيلتك بنفسك"],buildP:["Pick the crystal, the metal and the hose. The picture and price change as you choose.","اختر الكريستال والمعدن والنربيش. تتغيّر الصورة والسعر مع كل اختيار."],addBag:["Add to bag","أضف إلى السلة"],custom:["Custom shisha","أركيلة مصمّمة"],
+ orderT:["Order in one WhatsApp message","اطلب برسالة واتساب واحدة"],
+ s1:["Fill your bag","املأ السلة"],s1p:["Add products or a shisha you built yourself.","أضف المنتجات أو الأركيلة التي صمّمتها."],
+ s2:["Choose pickup or delivery","اختر الاستلام أو التوصيل"],s2p:["Add your name and, for delivery, your address.","أضف اسمك، وعنوانك إذا أردت التوصيل."],
+ s3:["Send it on WhatsApp","أرسله عبر واتساب"],s3p:["The order is already written. The shop replies to confirm stock, price and timing.","الطلب مكتوب وجاهز. يردّ المحل لتأكيد التوفّر والسعر والموعد."],
+ visitT:["See the crystal in person","شاهد الكريستال عن قرب"],visitP:["Shop details are waiting for the owner's confirmation.","تفاصيل المحل بانتظار تأكيد المالك."],
+ addr:["Address","العنوان"],addrV:["Emile Lahoud road, Beirut (from a public listing, to be confirmed)","طريق إميل لحود، بيروت (من دليل عام، بانتظار التأكيد)"],hours:["Hours","الدوام"],tbc:["To be confirmed","بانتظار التأكيد"],fb:["Yahya Crystal page","صفحة يحيى كريستال"],
+ warn:["Shisha and vaping are harmful to health. Nicotine is addictive. Adults 18 and over only.","الأركيلة والفيب مضرّان بالصحة. النيكوتين يسبّب الإدمان. للبالغين ١٨ سنة وما فوق فقط."],
+ foot:["Concept design prepared for the owner's review. Photos and prices are still to be supplied.","تصميم تجريبي لعرضه على المالك. الصور والأسعار تُضاف لاحقاً."],
+ bagT:["Your bag","سلتك"],close:["Close","إغلاق"],emptyBag:["Your bag is empty. Add something from the collection.","سلتك فارغة. أضف شيئاً من المجموعة."],name:["Your name","الاسم"],how:["Pickup or delivery","استلام أو توصيل"],pickup:["Pickup from the shop","استلام من المحل"],delivery:["Delivery","توصيل"],area:["Delivery address","عنوان التوصيل"],notes:["Notes (optional)","ملاحظات (اختياري)"],total:["Total","المجموع"],sumP:["Delivery is not included. You pay nothing on this website.","لا يشمل التوصيل. لا يوجد دفع على هذا الموقع."],send:["Send order on WhatsApp","أرسل الطلب عبر واتساب"],
+ ageT:["Are you 18 or older?","هل عمرك ١٨ سنة أو أكثر؟"],ageP:["This website shows tobacco and nicotine products.","يعرض هذا الموقع منتجات التبغ والنيكوتين."],yes:["Yes, enter","نعم، ادخل"],no:["No","لا"],ageNo:["Sorry, this website is for adults only.","عذراً، هذا الموقع للبالغين فقط."],
+ hello:["Hello, I would like to order:","مرحباً، أودّ أن أطلب:"],less:["Remove one","إنقاص واحد"],more:["Add one","زيادة واحد"]
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("yc-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("yc-"+k,JSON.stringify(v))}catch{}}};
+let L=store.get("lang",0)===1?1:0;
+const t=k=>T[k][L], usd=n=>"$"+n;
+
+let uid=0;
+/* ---------- LOGO: redrawn from the photo of the shop sign ---------- */
+// half-distance from centre, y, length, width, angle of each leaf on the left branch
+const LEAF=[[96,59.5,32.5,11,-53],[134,82.5,32,10.4,-89],[152,118,32,10,78],[110.8,115.4,30.6,10.5,-50],[160.7,155.5,31.5,9.8,60],[126.8,169,30.6,10,-73],[154,198.5,30.6,9.4,50],[119.6,226,30.4,9.7,70],[157,229.5,29.5,9,37],[134,258.5,29.5,9,20],[86.8,262.8,29.6,9.2,57],[113.9,284.4,28.9,9.3,8],[42,287.8,28.6,9.2,37],[78.4,302.7,28.4,9.2,-2],[54,319.7,28.1,9.1,-13]];
+const GEM='<path fill-rule="evenodd" d="M-61 144.5L-46.5 126.5L-24.8 115.3H24.8L46.5 126.5L61 144.5L0 222.5ZM-32.4 128.2L-24.4 132H24.4L32.4 128.2L24 124.6H-24ZM-18.4 142.4L-22 152.5H22L18.4 142.4ZM-49 141.2L-31.2 150.8L-28.5 140.9L-43 134.7ZM49 141.2L31.2 150.8L28.5 140.9L43 134.7ZM-44 155.5L-19 189.3L-31 162.7ZM44 155.5L19 189.3L31 162.7ZM-22.5 163.4L0 205.4L22.5 163.4Z"/>';
+const gold=i=>`<defs><linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="-150" y1="40" x2="150" y2="440"><stop stop-color="#e3b45a"/><stop offset=".3" stop-color="#f6d289"/><stop offset=".5" stop-color="#d8b571"/><stop offset=".68" stop-color="#f3d596"/><stop offset="1" stop-color="#cda154"/></linearGradient></defs>`;
+function logo(){
+  const i="l"+uid++,side=LEAF.map(([x,y,a,b,r])=>`<ellipse rx="${a}" ry="${b}" transform="translate(${-x} ${y}) rotate(${r})"/>`).join("")+
+  `<path d="M-104.2 169H-61.2V178H-104.2Z"/><path d="M-11 305L-6 309L-22 331L-29 326Z"/><path transform="translate(-109.7 306.7) scale(.3413)" d="M120 140C118 126 142 124 145 142C146 160 118 168 103 152C90 134 105 108 130 110C160 112 170 166 220 168C256 168 278 142 274 112C270 84 240 72 215 80C186 90 180 124 204 130C224 132 230 106 213 102" fill="none" stroke="#d8b571" stroke-width="15" stroke-linecap="round"/>`;
+  return `<svg class="logo" viewBox="-190 22 380 424" direction="ltr" role="img" aria-label="Crystal Yahya, New Original">${gold(i)}<g fill="url(#${i})">${side}<g transform="scale(-1 1)">${side}</g>${GEM}<g text-anchor="middle"><text y="257" font-size="27" textLength="98">Crystal</text><text y="419" font-size="59" textLength="194" lengthAdjust="spacingAndGlyphs">YAHYA</text><text y="440" font-size="16.5" textLength="142" lengthAdjust="spacingAndGlyphs">NEW ORIGINAL</text></g></g></svg>`;
+}
+document.querySelectorAll("[data-logo]").forEach(e=>e.innerHTML=logo());
+document.querySelectorAll("[data-gem]").forEach(e=>{e.style.display="contents";e.innerHTML=`<svg viewBox="-62 114 124 110" aria-hidden="true"><g fill="#e3bd72">${GEM}</g></svg>`});
+
+/* ---------- ILLUSTRATIONS ---------- */
+const GLASS={amber:["#ffe9ae","#c98a24","#4a2a08"],ice:["#dffcfd","#58b6bd","#0d4a51"],smoke:["#c3ced3","#56656d","#141c20"],emerald:["#8ff0c6","#128a5e","#043c2a"],ruby:["#ff9fa9","#b01e37","#45060f"],sapphire:["#a5ccff","#2560bd","#071f4c"]};
+const METAL={steel:["#f6fbfb","#9fb0b4","#3d4d51"],brass:["#ffe9b8","#c08f41","#573a10"],black:["#8a999c","#2b3538","#080c0d"]};
+const HOSE={black:["#14191b","#59676a"],red:["#7d1c2b","#d8677a"],green:["#155540","#4db78f"],cream:["#cfc3aa","#fffaf0"]};
+const SHAPE={
+ bell:["M128 392C128 430 112 440 92 474C64 520 56 560 60 590Q62 606 80 606H220Q238 606 240 590C244 560 236 520 208 474C188 440 172 430 172 392Z",94],
+ globe:["M130 392V424C84 436 54 474 54 520C54 566 82 596 112 606H188C218 596 246 566 246 520C246 474 216 436 170 424V392Z",98],
+ tall:["M130 392C130 420 114 430 108 456L88 590Q87 606 102 606H198Q213 606 212 590L192 456C186 430 170 420 170 392Z",66]
+};
+// cut-glass facets, curved around the base and grouped by brightness
+function facets(w){
+  const b={},x=a=>(150+w*Math.sin(a*Math.PI/180)).toFixed(1),H=19;
+  for(let r=0;r<13;r++)for(let a=-105+(r%2)*15;a<=105;a+=30){
+    const y=388+r*H,c=[x(a),y],n=[x(a),y-H],s=[x(a),y+H],l=[x(Math.max(-90,a-15)),y],e=[x(Math.min(90,a+15)),y];
+    [[n,l],[n,e],[s,l],[s,e]].forEach((v,i)=>{const k=Math.floor(Math.abs(Math.sin(r*12.99+a*.783+i*4.14)*437.5)%1*6);b[k]=(b[k]||"")+`M${c}L${v[0]}L${v[1]}Z`});
+  }
+  return Object.entries(b).map(([k,d])=>`<path d="${d}" fill="${k<2?"#001417":"#fff"}" opacity="${[.3,.14,.03,.1,.22,.42][k]}"/>`).join("");
+}
+function pipe([g,m,h,s],box="0 0 300 640"){
+  const i="p"+uid++,G=GLASS[g],M=METAL[m],C=HOSE[h],[d,w]=SHAPE[s];
+  const bead=(y,rx,ry)=>`<ellipse cx="150" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${i}m)"/><ellipse cx="${150-rx*.38}" cy="${y-ry*.3}" rx="${rx*.16}" ry="${ry*.4}" fill="#fff" opacity=".75"/>`;
+  const hose="M172 372C238 350 286 398 270 470C256 534 284 566 262 618";
+  return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid meet"><defs>
+  <linearGradient id="${i}g"><stop stop-color="${G[2]}"/><stop offset=".28" stop-color="${G[0]}"/><stop offset=".58" stop-color="${G[1]}"/><stop offset="1" stop-color="${G[2]}"/></linearGradient>
+  <linearGradient id="${i}m"><stop stop-color="${M[2]}"/><stop offset=".3" stop-color="${M[0]}"/><stop offset=".62" stop-color="${M[1]}"/><stop offset="1" stop-color="${M[2]}"/></linearGradient>
+  <linearGradient id="${i}w" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".06" stop-color="${G[2]}" stop-opacity=".25"/><stop offset="1" stop-color="${G[2]}" stop-opacity=".85"/></linearGradient>
+  <radialGradient id="${i}e"><stop stop-color="#ff8a4d" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a2d" stop-opacity="0"/></radialGradient>
+  <clipPath id="${i}c"><path d="${d}"/></clipPath></defs>
+  <ellipse cx="156" cy="608" rx="${w+26}" ry="13" fill="#000" opacity=".5"/>
+  <path d="${hose}" fill="none" stroke="${C[0]}" stroke-width="13" stroke-linecap="round"/><path d="${hose}" fill="none" stroke="${C[1]}" stroke-width="3" opacity=".7" transform="translate(-3 -1)"/>
+  <g clip-path="url(#${i}c)"><rect x="40" y="380" width="220" height="240" fill="url(#${i}g)"/><rect x="40" y="508" width="220" height="112" fill="url(#${i}w)"/>${facets(w)}
+  <rect x="146" y="390" width="8" height="180" fill="${M[1]}" opacity=".45"/></g>
+  <path d="${d}" fill="none" stroke="${G[0]}" stroke-width="2" opacity=".75"/>
+  <path d="M124 384H176V400H124Z" fill="url(#${i}m)"/>${bead(384,30,8)}
+  <path d="M160 362L186 366V382L160 380Z" fill="url(#${i}m)"/>
+  <path d="M142 170H158L162 384H138Z" fill="url(#${i}m)"/>
+  ${bead(356,23,15)}${bead(328,14,9)}${bead(296,17,21)}${bead(262,12,7)}${bead(232,15,17)}${bead(202,11,6)}${bead(178,14,9)}
+  <ellipse cx="150" cy="162" rx="70" ry="13" fill="${M[2]}"/><ellipse cx="150" cy="158" rx="70" ry="12" fill="url(#${i}m)"/><ellipse cx="150" cy="157" rx="54" ry="7" fill="${M[2]}" opacity=".55"/>
+  <path d="M142 130H158V158H142Z" fill="url(#${i}m)"/>
+  <path d="M112 84Q116 124 140 136H160Q184 124 188 84Z" fill="#7a3723"/><path d="M112 84Q116 124 140 136H146Q126 118 124 84Z" fill="#c0694a"/><path d="M164 84H188Q184 124 160 136Q168 112 164 84Z" fill="#3f160c"/>
+  <ellipse cx="150" cy="84" rx="40" ry="9" fill="#dfe6e7"/><ellipse cx="150" cy="84" rx="32" ry="6" fill="#8b9799"/>
+  <circle cx="150" cy="70" r="58" fill="url(#${i}e)"/>
+  <path d="M122 64L140 61L144 78L126 82Z" fill="#3a1a12"/><path d="M122 64L140 61L138 54L121 57Z" fill="#ff9a5c"/>
+  <path d="M156 62L176 64L174 82L155 79Z" fill="#4a1d10"/><path d="M156 62L176 64L178 57L159 54Z" fill="#ffb27a"/>
+  <path d="M138 56L158 54L160 74L141 76Z" fill="#6b2812"/><path d="M138 56L158 54L154 46L137 48Z" fill="#ffd0a0"/>
+  </svg>`;
+}
+const ART={
+ pipe:o=>pipe(o,"0 20 300 620"),
+ tin:c=>`<ellipse cx="152" cy="232" rx="82" ry="13" opacity=".45"/><path d="M76 92V216Q76 234 150 234T224 216V92Z" fill="${c}"/><path d="M76 92V216Q76 228 104 232V92Z" fill="#fff" opacity=".2"/><path d="M186 92V232Q224 228 224 216V92Z" opacity=".32"/><path d="M76 124Q150 142 224 124V188Q150 206 76 188Z" fill="#eefafa"/><path d="M150 140L168 163L150 188L132 163Z" fill="${c}"/><path d="M150 140L132 163H168Z" fill="#fff" opacity=".35"/><path d="M70 78V94Q70 110 150 110T230 94V78Z" fill="#8fa3a6"/><ellipse cx="150" cy="78" rx="80" ry="17" fill="#dbe6e7"/><ellipse cx="150" cy="78" rx="66" ry="12" fill="#a9babc"/>`,
+ coal:()=>{const q=(x,y,h)=>`<g transform="translate(${x} ${y})"><path d="M0 18L38 0L76 18L38 37Z" fill="${h?"#ffab73":"#5d6a6c"}"/><path d="M0 18L38 37V83L0 63Z" fill="${h?"#a83d16":"#2c3638"}"/><path d="M76 18L38 37V83L76 63Z" fill="${h?"#5c1d0a":"#11181a"}"/></g>`;return `<ellipse cx="152" cy="226" rx="118" ry="20" opacity=".45"/>`+q(112,96)+q(38,132)+q(186,132)+q(112,152,1)+q(112,64)},
+ hose:()=>`<ellipse cx="150" cy="232" rx="100" ry="13" opacity=".4"/>${[92,74,56].map(r=>`<ellipse cx="150" cy="156" rx="${r}" ry="${r*.72}" fill="none" stroke="#10181a" stroke-width="15"/><ellipse cx="148" cy="153" rx="${r}" ry="${r*.72}" fill="none" stroke="#6b8084" stroke-width="3"/>`).join("")}<path d="M236 146L262 46" stroke="#4c5d60" stroke-width="19" stroke-linecap="round"/><path d="M233 145L259 46" stroke="#eef6f6" stroke-width="5" stroke-linecap="round"/><path d="M262 46L266 28" stroke="#d0a358" stroke-width="10" stroke-linecap="round"/>`,
+ bowl:()=>`<ellipse cx="152" cy="238" rx="62" ry="11" opacity=".45"/><path d="M72 84Q78 164 126 186L120 232H180L174 186Q222 164 228 84Z" fill="#9a4a31"/><path d="M72 84Q78 164 126 186L120 232H138L142 184Q100 150 96 84Z" fill="#d88562"/><path d="M190 84H228Q222 164 174 186L180 232H164L160 184Q194 150 190 84Z" fill="#54200f"/><ellipse cx="150" cy="84" rx="78" ry="21" fill="#e09a78"/><ellipse cx="150" cy="86" rx="64" ry="15" fill="#4a1b0d"/>${[-32,0,32].map(x=>`<ellipse cx="${150+x}" cy="89" rx="8" ry="3.5" fill="#1a0703"/>`).join("")}`,
+ burner:()=>`<ellipse cx="152" cy="226" rx="104" ry="15" opacity=".45"/><path d="M58 150H242L228 218H72Z" fill="#2a3639"/><path d="M58 150H92L98 218H72Z" fill="#72868a"/><ellipse cx="150" cy="150" rx="92" ry="27" fill="#a9babd"/><ellipse cx="150" cy="150" rx="80" ry="21" fill="#151d1f"/>${[66,46,26].map(r=>`<ellipse cx="150" cy="150" rx="${r}" ry="${r*.26}" fill="none" stroke="#ff7a45" stroke-width="6"/><ellipse cx="150" cy="149" rx="${r}" ry="${r*.26}" fill="none" stroke="#ffd0a8" stroke-width="1.5"/>`).join("")}<path d="M62 146C62 78 238 78 238 146M104 128C112 70 188 70 196 128" fill="none" stroke="#d5e0e1" stroke-width="5"/><circle cx="150" cy="194" r="9" fill="#ff7a45"/>`,
+ vape:c=>`<ellipse cx="152" cy="244" rx="46" ry="8" opacity=".45"/><path d="M134 34H166V66H134Z" fill="#dfe9ea"/><path d="M134 34H144V66H134Z" fill="#fff"/><rect x="118" y="60" width="64" height="184" rx="13" fill="${c}"/><path d="M131 60H140V244H131Q118 244 118 231V73Q118 60 131 60Z" fill="#fff" opacity=".3"/><path d="M164 60H169Q182 60 182 73V231Q182 244 169 244H164Z" opacity=".3"/><circle cx="150" cy="220" r="5" fill="#eefafa"/>`,
+ pod:()=>`<ellipse cx="156" cy="240" rx="80" ry="11" opacity=".45"/><path d="M116 34H156L162 92H110Z" fill="#a9ecef" opacity=".75"/><path d="M112 70H160L162 92H110Z" fill="#c97a3f" opacity=".8"/><rect x="96" y="88" width="80" height="152" rx="15" fill="#25363a"/><path d="M111 88H122V240H111Q96 240 96 225V103Q96 88 111 88Z" fill="#93abaf"/><circle cx="140" cy="134" r="14" fill="#c8d7d9"/><circle cx="140" cy="134" r="10" fill="#52686c"/><rect x="126" y="166" width="28" height="42" rx="4" fill="#071517"/><path d="M131 197H149V203H131Z" fill="#ff7a45"/><path d="M204 182H232L238 240H198Z" fill="#a9ecef" opacity=".65"/><path d="M200 222H236L238 240H198Z" fill="#25363a"/>`,
+ juice:()=>`<ellipse cx="152" cy="242" rx="54" ry="9" opacity=".45"/><path d="M142 24H158L164 60H136Z" fill="#eef6f6"/><rect x="130" y="56" width="40" height="36" rx="4" fill="#2a393c"/><path d="M130 60Q130 56 134 56H141V92H130Z" fill="#8ba1a5"/><path d="M130 92H170Q196 98 196 124V228Q196 242 182 242H118Q104 242 104 228V124Q104 98 130 92Z" fill="#2c7780"/><path d="M130 92H136Q122 102 122 124V242H118Q104 242 104 228V124Q104 98 130 92Z" fill="#b8f0f2"/><path d="M104 138H196V214H104Z" fill="#eefafa"/><path d="M150 152L166 176L150 200L134 176Z" fill="#2c7780"/>`
+};
+const draw=(a,o)=>a==="pipe"?ART.pipe(o):`<svg viewBox="0 0 300 270">${ART[a](o)}</svg>`;
+
+/* ---------- SHOP ---------- */
+let cat="all";
+function shop(){
+  $("tabs").innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1+L]}</button>`).join("");
+  const q=$("q").value.trim().toLowerCase();
+  const r=P.filter(p=>(cat==="all"||p[1]===cat)&&(!q||p.slice(2,6).join(" ").toLowerCase().includes(q)));
+  $("grid").innerHTML=r.map(p=>`<article class="item"><div class="pic" aria-hidden="true">${draw(p[7],p[8])}</div><h3>${p[2+L]}</h3><p>${p[4+L]}</p><div class="buy"><span class="price" dir="ltr">${usd(p[6])}</span><button class="add" data-add="${p[0]}" aria-label="${t("add")}: ${p[2+L]}">${t("add")}</button></div></article>`).join("")||`<p class="empty">${t("none")}</p>`;
+}
+$("tabs").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;shop();$("tabs").querySelector("[aria-pressed=true]").focus()}};
+$("q").oninput=shop;
+$("grid").onclick=e=>{const b=e.target.closest("[data-add]");if(b)change(b.dataset.add,1,true)};
+
+/* ---------- BUILDER ---------- */
+const KEYS=["shape","glass","metal","hose"],pick={shape:"bell",glass:"amber",metal:"brass",hose:"black"};
+const opt=(k,v)=>BUILD[k].find(o=>o[0]===v);
+const price=v=>BASE+KEYS.reduce((s,k,i)=>s+opt(k,v[i])[3],0);
+const picks=()=>KEYS.map(k=>pick[k]);
+function stage(){$("stage").innerHTML=pipe([pick.glass,pick.metal,pick.hose,pick.shape],"0 10 300 630");$("bPrice").textContent=usd(price(picks()))}
+function builder(){
+  $("opts").innerHTML=KEYS.map(k=>`<fieldset><legend>${LABEL[k][L]}</legend><div class="opts">${BUILD[k].map(o=>`<label><input type="radio" name="${k}" value="${o[0]}"${pick[k]===o[0]?" checked":""}>${o[4]?`<i style="background:${o[4]}"></i>`:""}${o[1+L]}</label>`).join("")}</div></fieldset>`).join("");stage();
+}
+$("opts").onchange=e=>{pick[e.target.name]=e.target.value;stage()};
+$("bAdd").onclick=()=>change("custom|"+picks().join("|"),1,true);
+
+/* ---------- BAG ---------- */
+function info(id){
+  if(id.startsWith("custom|")){const v=id.split("|").slice(1);if(v.length!==4||!KEYS.every((k,i)=>opt(k,v[i])))return null;
+    return {name:t("custom"),note:KEYS.map((k,i)=>LABEL[k][L]+": "+opt(k,v[i])[1+L]).join(L?"، ":", "),price:price(v)}}
+  const p=P.find(p=>p[0]===id);return p?{name:p[2+L],note:"",price:p[6]}:null;
+}
+let cart={};
+for(const [k,n] of Object.entries(store.get("cart",{})||{}))if(info(k)&&Number.isInteger(n)&&n>0&&n<100)cart[k]=n;
+const sum=()=>Object.entries(cart).reduce((s,[k,n])=>s+info(k).price*n,0);
+let tt;
+function change(id,d,say){
+  const n=Math.min(99,(cart[id]||0)+d);if(n>0)cart[id]=n;else delete cart[id];
+  store.set("cart",cart);bag();
+  if(say){$("toast").textContent=t("added");$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+}
+function bag(){
+  const e=Object.entries(cart);$("count").textContent=e.reduce((s,x)=>s+x[1],0);
+  $("lines").innerHTML=e.map(([k,n])=>{const i=info(k);return `<div class="line"><div>${i.name}<small>${i.note}</small><span dir="ltr">${usd(i.price*n)}</span></div><div class="qty"><button type="button" data-q="-1" data-id="${k}" aria-label="${t("less")}: ${i.name}">−</button><span>${n}</span><button type="button" data-q="1" data-id="${k}" aria-label="${t("more")}: ${i.name}">+</button></div></div>`}).join("")||`<p class="empty">${t("emptyBag")}</p>`;
+  $("fields").hidden=$("sum").hidden=!e.length;$("total").textContent=usd(sum());
+}
+$("lines").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const{id,q}=b.dataset;change(id,+q);([...$("lines").querySelectorAll("[data-q]")].find(x=>x.dataset.id===id&&x.dataset.q===q)||$("close")).focus()};
+$("open").onclick=()=>$("bag").showModal();$("close").onclick=()=>$("bag").close();
+$("bag").onclick=e=>{if(e.target===$("bag"))$("bag").close()};
+$("cHow").onchange=()=>{const d=$("cHow").value==="delivery";$("areaBox").hidden=!d;$("cArea").required=d};
+function message(){
+  const d=$("cHow").value==="delivery",o=[t("hello"),""];
+  for(const[k,n]of Object.entries(cart)){const i=info(k);o.push(`${n} x ${i.name} - ${usd(i.price*n)}`);if(i.note)o.push("   "+i.note)}
+  o.push("",`${t("total")}: ${usd(sum())}`,"",`${L?"الاسم":"Name"}: ${$("cName").value.trim()}`,`${t("how")}: ${t(d?"delivery":"pickup")}`);
+  if(d)o.push(`${t("area")}: ${$("cArea").value.trim()}`);
+  if($("cNotes").value.trim())o.push(`${L?"ملاحظات":"Notes"}: ${$("cNotes").value.trim()}`);
+  return o.join("\n");
+}
+$("form").onsubmit=e=>{e.preventDefault();if(Object.keys(cart).length)window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`,"_blank","noopener")};
+
+/* ---------- LANGUAGE AND AGE ---------- */
+let refused=false;
+function lang(){
+  const h=document.documentElement;h.lang=L?"ar":"en";h.dir=L?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("q").placeholder=t("search");$("q").setAttribute("aria-label",t("search"));
+  $("lang").textContent=L?"English":"العربية";$("lang").lang=L?"en":"ar";
+  if(refused)$("ageP").textContent=t("ageNo");
+  shop();builder();bag();
+}
+$("lang").onclick=()=>{L=1-L;store.set("lang",L);lang()};
+$("heroArt").innerHTML=pipe(["amber","brass","black","bell"],"0 0 300 640");
+lang();
+$("age").addEventListener("cancel",e=>e.preventDefault());
+$("age").addEventListener("keydown",e=>{if(e.key==="Escape")e.preventDefault()});
+$("yes").onclick=()=>{store.set("adult",true);$("age").close()};
+$("no").onclick=()=>{refused=true;$("ageP").textContent=t("ageNo");$("ageBtns").hidden=true};
+if(store.get("adult",false)!==true)$("age").showModal();
+
+/* ---------- SMOKE ---------- */
+const cv=$("smoke"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)");
+const puff=document.createElement("canvas");puff.width=puff.height=128;
+{const c=puff.getContext("2d"),g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(246,238,226,.5)");g.addColorStop(.5,"rgba(228,216,200,.17)");g.addColorStop(1,"rgba(220,208,190,0)");c.fillStyle=g;c.fillRect(0,0,128,128)}
+let W,H,sx,sy,k,run=false,raf=0;
+const N=54,ps=Array.from({length:N},(_,i)=>({o:i/N,s:Math.sin(i*12.9)*.5+.5,f:i*2.4}));
+function size(){
+  const r=cv.getBoundingClientRect(),a=$("heroArt").firstElementChild.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  k=Math.min(a.width/300,a.height/640);sx=a.left-r.left+a.width/2;sy=a.top-r.top+(a.height-640*k)/2+50*k;frame(9000);
+}
+function frame(ms){
+  cx.clearRect(0,0,W,H);
+  for(const p of ps){
+    const l=(ms/11000+p.o)%1,dir=document.documentElement.dir==="rtl"?1:-1;
+    const z=(26+l*300)*k,x=sx+dir*l*l*230*k+Math.sin(p.f+l*7)*(6+l*58)*k,y=sy-Math.sin(l*2.2)*105*k+l*l*110*k;
+    cx.globalAlpha=Math.min(1,l*9)*(1-l)*(.2+p.s*.24);cx.drawImage(puff,x-z/2,y-z/2,z,z);
+  }
+  cx.globalAlpha=1;
+}
+const loop=ms=>{frame(ms);raf=run?requestAnimationFrame(loop):0};
+const go=v=>{run=v&&!still.matches;if(run&&!raf)raf=requestAnimationFrame(loop)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+$("lang").addEventListener("click",()=>requestAnimationFrame(size));
+const io=new IntersectionObserver(e=>go(e[0].isIntersecting));io.observe(cv);
+}
+</script>
+</body>
+</html>
